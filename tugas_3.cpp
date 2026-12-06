@@ -2,55 +2,92 @@
 using namespace std;
 
 int main() {
-    int soto, rawon, pecel;
-    int teh, kopi;
-    int total;
+    int soto, rawon, pecel, teh, kopi;
+    int total, diskon, totalBayar;
+    int uang, kembalian;
 
-    cout << "=================================" << endl;
-    cout << "          MENU MAKANAN" << endl;
-    cout << "=================================" << endl;
-    cout << "Soto  : Rp15.000" << endl;
-    cout << "Rawon : Rp20.000" << endl;
-    cout << "Pecel : Rp10.000" << endl;
-    cout << "---------------------------------" << endl;
-    cout << "Teh   : Rp3.000" << endl;
-    cout << "Kopi  : Rp5.000" << endl;
-    cout << "=================================" << endl;
+    int hargaSoto = 30000;
+    int hargaRawon = 20000;
+    int hargaPecel = 10000;
+    int hargaTeh = 6000;
+    int hargaKopi = 5000;
 
-    cout << "Jumlah Soto  (0 jika tidak beli): ";
+    cout << "========================================" << endl;
+    cout << "          WARUNG MAKAN SEJAHTERA        " << endl;
+    cout << "========================================" << endl;
+
+    cout << "\nMasukkan jumlah pesanan:" << endl;
+
+    cout << "Soto       : ";
     cin >> soto;
 
-    cout << "Jumlah Rawon (0 jika tidak beli): ";
+    cout << "Rawon      : ";
     cin >> rawon;
 
-    cout << "Jumlah Pecel (0 jika tidak beli): ";
+    cout << "Pecel      : ";
     cin >> pecel;
 
-    cout << "Jumlah Teh   (0 jika tidak beli): ";
+    cout << "Es Teh     : ";
     cin >> teh;
 
-    cout << "Jumlah Kopi  (0 jika tidak beli): ";
+    cout << "Kopi       : ";
     cin >> kopi;
 
-    total = (soto * 15000) +
-            (rawon * 20000) +
-            (pecel * 10000) +
-            (teh * 3000) +
-            (kopi * 5000);
+    total = (soto * hargaSoto) +
+            (rawon * hargaRawon) +
+            (pecel * hargaPecel) +
+            (teh * hargaTeh) +
+            (kopi * hargaKopi);
 
-    cout << endl;
-    cout << "=================================" << endl;
-    cout << "          STRUK PEMBELIAN" << endl;
-    cout << "=================================" << endl;
+    diskon = total * 1 / 100;
+    totalBayar = total - diskon;
 
-    cout << "Soto  : " << soto << " x Rp15.000" << endl;
-    cout << "Rawon : " << rawon << " x Rp20.000" << endl;
-    cout << "Pecel : " << pecel << " x Rp10.000" << endl;
-    cout << "Teh   : " << teh << " x Rp3.000" << endl;
-    cout << "Kopi  : " << kopi << " x Rp5.000" << endl;
+    cout << "\n========================================" << endl;
+    cout << "             STRUK PEMBELIAN            " << endl;
+    cout << "========================================" << endl;
 
-    cout << "---------------------------------" << endl;
-    cout << "Total : Rp" << total << endl;
-    cout << "=================================" << endl;
+    cout << "\n          DETAIL JUMLAH PESANAN         " << endl;
+    cout << "----------------------------------------" << endl;
 
-    system("pause");
+    cout << "Soto Ayam  : " << soto << " porsi" << endl;
+    cout << "Rawon      : " << rawon << " porsi" << endl;
+    cout << "Pecel      : " << pecel << " porsi" << endl;
+    cout << "Es Teh     : " << teh << " gelas" << endl;
+    cout << "Kopi       : " << kopi << " gelas" << endl;
+
+    cout << "\n          PERINCIAN HARGA               " << endl;
+    cout << "----------------------------------------" << endl;
+
+    cout << "Harga Soto  : Rp" << hargaSoto * soto << endl;
+    cout << "Harga Rawon : Rp" << hargaRawon * rawon << endl;
+    cout << "Harga Pecel : Rp" << hargaPecel * pecel << endl;
+    cout << "Harga Teh   : Rp" << hargaTeh * teh << endl;
+    cout << "Harga Kopi  : Rp" << hargaKopi * kopi << endl;
+
+    cout << "----------------------------------------" << endl;
+    cout << "Total Belanja : Rp" << total << endl;
+    cout << "Diskon (1%)   : Rp" << diskon << endl;
+    cout << "Total Bayar   : Rp" << totalBayar << endl;
+
+    cout << "========================================" << endl;
+
+    cout << "\nUang Pembayaran : Rp";
+    cin >> uang;
+
+    if (uang >= totalBayar) {
+        kembalian = uang - totalBayar;
+
+        cout << "Kembalian       : Rp" << kembalian << endl;
+        cout << "Status          : Pembayaran Berhasil" << endl;
+
+        cout << "========================================" << endl;
+        cout << "       TERIMA KASIH SUDAH MEMESAN       " << endl;
+        cout << "========================================" << endl;
+    }
+    else {
+        cout << "Pembayaran belum mencukupi!" << endl;
+        cout << "Kekurangan : Rp" << totalBayar - uang << endl;
+    }
+
+    return 0;
+}
